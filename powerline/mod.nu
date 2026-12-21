@@ -252,24 +252,24 @@ export def default_env [name value] {
 export def --env init [] {
     match $env.NU_POWER_FRAME {
         'default' => {
-            $env.PROMPT_COMMAND = (wraptime
+            $env.config.prompt.left = (wraptime
                 'left'
                 (left_prompt $env.NU_POWER_SCHEMA.0)
             )
-            $env.PROMPT_COMMAND_RIGHT = (wraptime
+            $env.config.prompt.right = (wraptime
                 'right'
                 (right_prompt $env.NU_POWER_SCHEMA.1)
             )
         }
         'fill' => {
-            $env.PROMPT_COMMAND = up_prompt $env.NU_POWER_SCHEMA
+            $env.config.prompt.left = up_prompt $env.NU_POWER_SCHEMA
         }
         'center' => {
-            $env.PROMPT_COMMAND = up_center_prompt $env.NU_POWER_SCHEMA
+            $env.config.prompt.left = up_center_prompt $env.NU_POWER_SCHEMA
         }
     }
 
-    $env.PROMPT_INDICATOR = {||
+    $env.config.prompt.indicator = {||
         let color = $env.NU_POWER_CONFIG.theme.color
         match $env.NU_POWER_DECORATOR {
             'plain' | 'pipe' => {
@@ -282,9 +282,9 @@ export def --env init [] {
             _ => { " " }
         }
     }
-    $env.PROMPT_INDICATOR_VI_INSERT = {|| ": " }
-    $env.PROMPT_INDICATOR_VI_NORMAL = {|| "> " }
-    $env.PROMPT_MULTILINE_INDICATOR = {||
+    $env.config.prompt.vi_insert = {|| ": " }
+    $env.config.prompt.vi_normal = {|| "> " }
+    $env.config.prompt.multiline = {||
         match $env.NU_POWER_DECORATOR {
             'plain' => { "::: " }
             _ => { $"(char haze) " }
